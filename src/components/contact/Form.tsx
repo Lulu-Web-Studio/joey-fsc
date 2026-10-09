@@ -10,6 +10,7 @@ export interface ContactFormData {
     email: string;
     message: string;
     number: string; // Optional field for phone number
+    website: string;
 }
 
 export default function Form() {
@@ -17,7 +18,8 @@ export default function Form() {
         name: '',
         email: '',
         message: '',
-        number: '' // Initialize phone number field
+        number: '', // Initialize phone number field
+        website: '',
     });
 
     const [isLoading, setIsLoading] = useState(false);
@@ -80,7 +82,8 @@ export default function Form() {
                 name: '',
                 email: '',
                 message: '',
-                number: '' // Reset phone number field
+                number: '', // Reset phone number field
+                website: '',
             });
 
             const data = await response.json();
@@ -99,6 +102,10 @@ export default function Form() {
 
     return (
         <form onSubmit={handleSubmit} className="rounded-3xl border border-slate-100 bg-white px-6 py-16 shadow-xl sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="mx-auto max-w-4xl">
                 {/* Form Header */}
                 <div className="mb-12 text-center">

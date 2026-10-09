@@ -8,7 +8,15 @@ const nodemailer = require("nodemailer");
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const {name, email, message, number} = body.formData as ContactFormData;
+    const {name, email, message, number, website} = body.formData as ContactFormData;
+
+    if (website) {
+      return new Response(JSON.stringify({success: true, message: "Contact form submitted successfully"}), {
+        status: 200,
+        headers: {"Content-Type": "application/json"},
+      });
+    }
+
     const siteSettings = await client.fetch(SITE_SETTINGS_QUERY);
     const siteContact = siteSettings?.contact;
     const officePhone = siteContact?.phone || config.officePhone;
