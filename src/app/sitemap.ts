@@ -21,6 +21,7 @@ const staticRoutes: { path: string; priority: number }[] = [
     { path: '/for-patients/what-to-expect',  priority: 0.6 },
     { path: '/for-patients/pre-op',          priority: 0.6 },
     { path: '/for-patients/post-op',         priority: 0.6 },
+    { path: '/for-patients/payment-plans',   priority: 0.6 },
     { path: AREAS_BASE_PATH,                 priority: 0.8 },
     { path: BLOG_BASE_PATH,                  priority: 0.7 },
 ]

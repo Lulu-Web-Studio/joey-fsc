@@ -43,6 +43,7 @@ const menuItems: MenuItem[] = [
       {name: "What to Expect", href: "/for-patients/what-to-expect"},
       {name: "Pre Op", href: "/for-patients/pre-op"},
       {name: "Post Op", href: "/for-patients/post-op"},
+      {name: "Payment Plans", href: "/for-patients/payment-plans"},
       {name: "Areas We Serve", href: AREAS_BASE_PATH},
       {name: "Blog", href: "/blog"},
     ],
