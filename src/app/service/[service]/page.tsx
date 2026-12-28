@@ -16,8 +16,9 @@ import {pageMetadata} from '@/lib/metadata';
 import FaqList from '@/components/areas/FaqList';
 import ServiceAreasList from '@/components/service/ServiceAreasList';
 import {SchemaMarkup} from '@/components/SchemaMarkup';
-import {faqSchema} from '@/lib/schema';
-import {areasForService, type Faq} from '@/config/areas';
+import {breadcrumbSchema, faqSchema} from '@/lib/schema';
+import {ALL_AREA_SERVICE_ROUTES_QUERY} from '@/sanity/queries/areaServicePages';
+import {areaHref, areasForService, type Faq} from '@/config/areas';
 import {getServicePageOverride, SERVICES, type ServiceSlug} from '@/config/services';
 
 export const revalidate = 3600;
@@ -68,6 +69,10 @@ export default async function ServicePage({
 
     const {data: allServices} = await sanityFetch({
         query: ALL_SERVICES_QUERY,
+    });
+    const {data: areaServiceRoutes} = await sanityFetch({
+        query: ALL_AREA_SERVICE_ROUTES_QUERY,
+        stega: false,
     });
     const pageOverride = getServicePageOverride(service);
 
@@ -129,6 +134,16 @@ export default async function ServicePage({
         .filter((entry): entry is Service => Boolean(entry));
 
     const servingAreas = areasForService(service as ServiceSlug);
+    const townsWithDedicatedPage = new Set(
+        ((areaServiceRoutes || []) as {townSlug: string; serviceSlug: string}[])
+            .filter((route) => route.serviceSlug === service)
+            .map((route) => route.townSlug),
+    );
+    const dedicatedPages = Object.fromEntries(
+        servingAreas
+            .filter((area) => townsWithDedicatedPage.has(area.slug))
+            .map((area) => [area.slug, `${areaHref(area)}/${service}`]),
+    );
 
     return (
         <div className='min-h-screen'>
@@ -153,6 +168,12 @@ export default async function ServicePage({
             </div>
             <PatientGuide service={service as ServiceSlug} />
             {relatedServices.length > 0 && <LearnMore services={relatedServices} />}
+            <SchemaMarkup
+                data={breadcrumbSchema([
+                    {name: 'Home', path: '/'},
+                    {name: currentService.shortTitle, path: `/service/${service}`},
+                ])}
+            />
             <SchemaMarkup data={faqSchema(currentService.faqs)} />
             <FaqList
                 title={`${currentService.shortTitle} questions`}
@@ -162,6 +183,7 @@ export default async function ServicePage({
                 <ServiceAreasList
                     serviceTitle={currentService.shortTitle}
                     areas={servingAreas}
+                    dedicatedPages={dedicatedPages}
                 />
             </div>
             <div>
