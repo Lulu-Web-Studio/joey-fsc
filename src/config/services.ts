@@ -104,8 +104,13 @@ type ServicePageOverride = {
 const OFFICE_TOWN = 'Trumbull';
 const SERVICE_AREA = 'Fairfield County';
 
-/** Every override's title and metaTitle follow this same "{Name} in {area}, CT" formula. */
+/** Unless a page targets the office town, title and metaTitle follow this "{Name} in {area}, CT" formula. */
 const geoTitle = (name: string) => `${name} in ${SERVICE_AREA}, CT`;
+
+/** For pages whose main local target is the office town itself. */
+const officeTitle = (name: string) => `${name} in ${OFFICE_TOWN}, CT`;
+
+const officeMetaTitle = (name: string) => `${officeTitle(name)} | ${SERVICE_AREA}`;
 
 /** Most metaDescriptions follow "{lead} from {provider} in {town}, serving {area}, CT. {extra}" */
 const geoMetaDescription = (
@@ -120,10 +125,10 @@ const geoMetaDescription = (
 const SERVICE_PAGE_OVERRIDES: Partial<Record<ServiceSlug, ServicePageOverride>> = {
   'dental-implants': {
     shortTitle: 'Dental Implants',
-    title: geoTitle('Dental Implants'),
+    title: officeTitle('Dental Implants'),
     description: SERVICES['dental-implants'].description,
     sectionTitle: 'How Dental Implant Treatment Is Planned',
-    metaTitle: geoTitle('Dental Implants'),
+    metaTitle: officeMetaTitle('Dental Implants'),
     metaDescription:
       geoMetaDescription('Dental implants', 'Implant placement, grafting and dentist coordination.'),
     paragraph1: {
@@ -194,11 +199,11 @@ const SERVICE_PAGE_OVERRIDES: Partial<Record<ServiceSlug, ServicePageOverride>> 
   },
   'tooth-extractions': {
     shortTitle: 'Tooth Extractions',
-    title: geoTitle('Tooth Extractions'),
+    title: officeTitle('Tooth Extractions'),
     description:
       'Tooth extractions are performed when a tooth is too damaged, decayed, or crowded to keep, with the approach planned around your specific tooth and imaging.',
     sectionTitle: 'How Tooth Extractions Are Planned',
-    metaTitle: geoTitle('Tooth Extractions'),
+    metaTitle: officeMetaTitle('Tooth Extractions'),
     metaDescription:
       geoMetaDescription('Tooth extractions', 'Simple and surgical extractions, anesthesia options.'),
     paragraph1: {
@@ -219,11 +224,11 @@ const SERVICE_PAGE_OVERRIDES: Partial<Record<ServiceSlug, ServicePageOverride>> 
   },
   'wisdom-teeth-removal': {
     shortTitle: 'Wisdom Teeth Removal',
-    title: geoTitle('Wisdom Teeth Removal'),
+    title: officeTitle('Wisdom Teeth Removal'),
     description:
       'Wisdom tooth removal may be recommended when a tooth is impacted, painful, or difficult to clean, based on an examination and imaging of your specific case.',
     sectionTitle: 'How We Evaluate Wisdom Teeth',
-    metaTitle: geoTitle('Wisdom Teeth Removal'),
+    metaTitle: officeMetaTitle('Wisdom Teeth Removal'),
     metaDescription:
       geoMetaDescription('Wisdom teeth removal', 'Evaluation, imaging, and in-house IV sedation.'),
     paragraph1: {

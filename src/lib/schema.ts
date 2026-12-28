@@ -111,6 +111,25 @@ export function blogPostingSchema({
   };
 }
 
+/** Surgeons as people who work for the sitewide practice entity. */
+export function doctorsSchema(
+  doctors: {name: string; title: string; credentials: string; slug: string}[],
+  path: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": doctors.map((doctor) => ({
+      "@type": "Person",
+      "@id": `${config.baseUrl}${path}#${doctor.slug}`,
+      name: doctor.name,
+      ...(doctor.title ? {jobTitle: doctor.title} : {}),
+      ...(doctor.credentials ? {honorificSuffix: doctor.credentials} : {}),
+      url: `${config.baseUrl}${path}`,
+      worksFor: {"@id": `${config.baseUrl}/#practice`},
+    })),
+  };
+}
+
 export function faqSchema(faqs: Faq[]) {
   return {
     "@context": "https://schema.org",

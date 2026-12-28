@@ -25,6 +25,9 @@ import {
   postHref,
 } from "@/lib/blog";
 
+// Hourly, so scheduled posts and links to them appear without a new deploy.
+export const revalidate = 3600;
+
 /** The element the reading progress bar and TOC rail are measured against. */
 const ARTICLE_ID = "post-body";
 
@@ -127,7 +130,8 @@ export default async function BlogPostPage({
           </Link>
         </FadeIn>
 
-        <FadeIn className="mx-auto mt-8 max-w-3xl text-center">
+        {/* Not faded in: the title and cover are the page's largest first paint. */}
+        <div className="mx-auto mt-8 max-w-3xl text-center">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-medium uppercase tracking-[0.14em] text-body-text-light">
             {post.category && (
               <span className="rounded-full bg-bg2 px-3 py-1 text-primary-teal">
@@ -193,10 +197,10 @@ export default async function BlogPostPage({
               )}
             </div>
           )}
-        </FadeIn>
+        </div>
 
         {post.coverImage && (
-          <FadeIn className="mx-auto mt-12 max-w-5xl">
+          <div className="mx-auto mt-12 max-w-5xl">
             <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-bg2 shadow-xl">
               <Image
                 src={post.coverImage}
@@ -207,7 +211,7 @@ export default async function BlogPostPage({
                 className="object-cover"
               />
             </div>
-          </FadeIn>
+          </div>
         )}
       </div>
 

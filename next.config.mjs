@@ -132,6 +132,13 @@ const legacyPathRedirects = [
 ];
 
 const nextConfig = {
+  // Blog posts are read from disk again when pages revalidate.
+  outputFileTracingIncludes: {
+    '/blog': ['./blogs/**/*'],
+    '/blog/[slug]': ['./blogs/**/*'],
+    '/service/[service]': ['./blogs/**/*'],
+    '/sitemap.xml': ['./blogs/**/*'],
+  },
   turbopack: {
     rules: {
       '*.svg': {

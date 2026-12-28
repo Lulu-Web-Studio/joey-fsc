@@ -21,6 +21,7 @@ export interface PostFrontmatter {
   title: string;
   excerpt: string;
   category?: string;
+  /** A future date schedules the post: it stays hidden until that day (Eastern time). */
   publishedAt?: string;
   updatedAt?: string;
   author?: string;
@@ -206,9 +207,28 @@ function readPostFile(slug: string) {
   };
 }
 
-/** Drafts stay visible while developing and disappear from production builds. */
+/** Scheduled posts go live on the practice's calendar day, not the server's. */
+const PRACTICE_TIME_ZONE = "America/New_York";
+
+function isScheduledForLater(publishedAt: string | undefined) {
+  if (!publishedAt) return false;
+
+  // en-CA formats as YYYY-MM-DD, so calendar dates compare as strings.
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: PRACTICE_TIME_ZONE});
+  return publishedAt.slice(0, 10) > today;
+}
+
+/** Drafts and scheduled posts stay visible while developing, not in production. */
 function isVisible(frontmatter: PostFrontmatter) {
-  return !frontmatter.draft || process.env.NODE_ENV !== "production";
+  if (process.env.NODE_ENV !== "production") return true;
+
+  return !frontmatter.draft && !isScheduledForLater(frontmatter.publishedAt);
+}
+
+/** Lets curated links to a draft or scheduled post appear only once it is live. */
+export function isUnpublishedPostHref(href: string) {
+  const prefix = `${BLOG_BASE_PATH}/`;
+  return href.startsWith(prefix) && !getPostBySlug(href.slice(prefix.length));
 }
 
 /** Slugs of every visible post — for generateStaticParams() and the sitemap. */
