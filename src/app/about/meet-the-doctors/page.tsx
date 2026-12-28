@@ -5,6 +5,10 @@ import { DOCTORS_PAGE_QUERY } from "@/sanity/queries/settings"
 import { ALL_DOCTORS_QUERY } from "@/sanity/queries/team"
 import type { Doctor, DoctorsPageSettings } from '@/types/sanity'
 import { pageMetadata } from "@/lib/metadata"
+import { SchemaMarkup } from "@/components/SchemaMarkup"
+import { doctorsSchema } from "@/lib/schema"
+
+const DOCTORS_PATH = "/about/meet-the-doctors"
 
 export const revalidate = 3600;
 
@@ -17,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return pageMetadata(
         data?.seo?.title || "Our Oral Surgeons | Facial Surgery Center Trumbull",
         data?.seo?.description || "Meet our experienced oral and maxillofacial surgeons dedicated to providing exceptional patient care.",
-        "/about/meet-the-doctors",
+        DOCTORS_PATH,
     );
 }
 
@@ -54,5 +58,10 @@ export default async function DoctorsPage() {
         order: doctor.order ?? index,
     }));
 
-    return <DoctorsContent settings={settings} doctors={doctors} />
+    return (
+        <>
+            <SchemaMarkup data={doctorsSchema(doctors, DOCTORS_PATH)} />
+            <DoctorsContent settings={settings} doctors={doctors} />
+        </>
+    )
 }

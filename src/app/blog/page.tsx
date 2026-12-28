@@ -12,6 +12,9 @@ import {breadcrumbSchema, type Crumb} from "@/lib/schema";
 import {pageMetadata} from "@/lib/metadata";
 import {BLOG_BASE_PATH, getAllPosts} from "@/lib/blog";
 
+// Hourly, so scheduled posts appear without a new deploy.
+export const revalidate = 3600;
+
 const CRUMBS: Crumb[] = [
   {name: "Home", path: "/"},
   {name: "Blog", path: BLOG_BASE_PATH},

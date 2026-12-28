@@ -36,8 +36,28 @@ export const SERVICE_GUIDES: Partial<Record<ServiceSlug, Guide[]>> = {
       text: "An examination and imaging help determine whether the implant site needs bone grafting. Ask which stages your plan includes, who provides the final restoration, and what each stage may cost. Healing and treatment timing depend on your individual case.",
       links: [{label: "Read about dental bone grafting", href: "/blog/what-is-a-dental-bone-graft"}, {label: "Implant care for Milford patients", href: "/areas-we-serve/milford/dental-implants"}, {label: "Implant care for Shelton patients", href: "/areas-we-serve/shelton/dental-implants"}],
     },
+    {
+      title: "What affects the cost of dental implants?",
+      text: "A complete tooth replacement can include the implant, a connector called an abutment, and a crown, and some patients also need an extraction or bone graft. Your restorative dentist may bill separately for the crown. You receive a written, itemized statement of fees for the treatment our surgeon recommends; ask your dentist for the restorative estimate so you can compare complete totals.",
+      links: [{label: "Dental implant cost in Connecticut", href: "/blog/dental-implant-cost-connecticut"}, {label: "Payment plan options", href: "/for-patients/payment-plans"}],
+    },
+    {
+      title: "Who will place your implant?",
+      text: "Implants at our Trumbull office are placed by an oral and maxillofacial surgeon, who also plans any extraction, grafting, and anesthesia. Your dentist or prosthodontist designs and attaches the final tooth. Bring your dentist's name and any recent X-rays to your consultation so both offices can work from the same plan.",
+      links: [{label: "Meet our oral surgeons", href: "/about/meet-the-doctors"}],
+    },
   ],
   "tooth-extractions": [
+    {
+      title: "Simple and surgical tooth extractions",
+      text: "A tooth that is visible above the gum may be loosened and removed without an incision. A tooth that is broken near the gum, impacted, or anchored by difficult roots may need a surgical approach, which can involve opening the gum or removing the tooth in sections. We can take X-rays or a CT scan in our Trumbull office when imaging is needed to plan the approach.",
+      links: [{label: "Meet our oral surgeons", href: "/about/meet-the-doctors"}, {label: "Tooth extractions for Bridgeport patients", href: "/areas-we-serve/bridgeport/tooth-extractions"}],
+    },
+    {
+      title: "What affects the cost of a tooth extraction?",
+      text: "Your estimate depends on the type of extraction, the number of teeth, imaging, anesthesia, and whether you are also planning a bone graft or implant. You receive a written, itemized statement of fees for the recommended treatment before it begins. Insurance benefits vary by plan, so ask which fees may be covered and which may not.",
+      links: [{label: "Payment plan options", href: "/for-patients/payment-plans"}],
+    },
     {
       title: "Planning your tooth extraction and what comes next",
       text: "Ask whether the tooth can be preserved, why removal is recommended, and which anesthesia options fit your health history. If you may want an implant afterward, discuss replacement planning with your surgeon and dentist before the extraction.",
@@ -51,6 +71,16 @@ export const SERVICE_GUIDES: Partial<Record<ServiceSlug, Guide[]>> = {
   ],
   "wisdom-teeth-removal": [
     {
+      title: "What happens at a wisdom teeth consultation?",
+      text: "Your surgeon reviews your medical history and medications, examines your mouth, and looks at imaging, which can be taken in our Trumbull office if needed. The position of each tooth and its roots helps determine whether to monitor it or remove it. If removal is recommended, ask about anesthesia, recovery, and scheduling. You receive a written, itemized statement of fees before treatment begins.",
+      links: [{label: "Meet our oral surgeons", href: "/about/meet-the-doctors"}, {label: "What to expect at your visit", href: "/for-patients/what-to-expect"}],
+    },
+    {
+      title: "What affects the cost of wisdom teeth removal?",
+      text: "The estimate depends on how many teeth are removed, whether they are impacted, the imaging needed, and the anesthesia selected. You receive a written, itemized statement of fees for the recommended treatment before it begins. Ask your insurer how your plan handles extractions and sedation, because the two may be covered differently.",
+      links: [{label: "Wisdom teeth removal cost in Connecticut", href: "/blog/wisdom-teeth-removal-cost-connecticut"}, {label: "Payment plan options", href: "/for-patients/payment-plans"}],
+    },
+    {
       title: "Does every wisdom tooth need to be removed?",
       text: "Not every wisdom tooth needs removal. The decision depends on its position, symptoms, surrounding teeth, and examination findings. Ask your surgeon what monitoring or treatment would involve for your particular case.",
       links: [{label: "Does everyone have wisdom teeth?", href: "/blog/does-everyone-have-wisdom-teeth"}],
@@ -58,7 +88,7 @@ export const SERVICE_GUIDES: Partial<Record<ServiceSlug, Guide[]>> = {
     {
       title: "Preparing for wisdom teeth removal",
       text: "Before scheduling, review your medical history, anesthesia plan, transport arrangements, and recovery instructions with the team. Follow the preparation and aftercare instructions provided for you rather than assuming another patient's experience will be the same.",
-      links: [{label: "Before oral surgery", href: "/for-patients/pre-op"}, {label: "Food after tooth extraction", href: "/blog/what-to-eat-after-tooth-extraction"}],
+      links: [{label: "Before oral surgery", href: "/for-patients/pre-op"}, {label: "What to eat after wisdom teeth removal", href: "/blog/what-to-eat-after-wisdom-teeth-removal"}, {label: "Food after tooth extraction", href: "/blog/what-to-eat-after-tooth-extraction"}],
     },
   ],
   "teeth-in-a-day": [

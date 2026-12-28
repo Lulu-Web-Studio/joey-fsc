@@ -5,12 +5,15 @@ import {areaHref, type Area} from "@/config/areas";
 interface ServiceAreasListProps {
   serviceTitle: string;
   areas: Area[];
+  /** Towns with a dedicated page for this service link there instead of the town page. */
+  dedicatedPages?: Record<string, string>;
 }
 
 /** Reverse lookup off area->services data. Renders nothing if no area lists this service. */
 export default function ServiceAreasList({
   serviceTitle,
   areas,
+  dedicatedPages = {},
 }: ServiceAreasListProps) {
   if (areas.length === 0) return null;
 
@@ -29,7 +32,7 @@ export default function ServiceAreasList({
           items={areas.map((area) => ({
             key: area.slug,
             label: area.town,
-            href: areaHref(area),
+            href: dedicatedPages[area.slug] ?? areaHref(area),
           }))}
         />
       </div>
