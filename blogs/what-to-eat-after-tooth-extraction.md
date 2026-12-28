@@ -1,6 +1,6 @@
 ---
 title: What to Eat After a Tooth Extraction — A Day-by-Day Guide
-excerpt: A surgeon-written guide to what you can eat after a tooth extraction, when solid food is safe again, and the specific foods and habits that put your healing at risk.
+excerpt: A general guide to what you can eat after a tooth extraction, when solid food is safe again, and the specific foods and habits that put your healing at risk.
 category: Recovery & Aftercare
 publishedAt: 2026-07-30
 updatedAt: 2026-12-28
@@ -9,7 +9,7 @@ authorTitle: Oral & Maxillofacial Surgery, Trumbull, CT
 coverImage: /images/blog/what-to-eat-after-tooth-extraction.webp
 coverImageAlt: A man holding his cheek with tooth pain highlighted along his jaw
 metaTitle: "What to Eat After Tooth Extraction: Day 1–7 Guide"
-metaDescription: "What to eat the first week after a tooth extraction — first 48 hours through day 7 — plus foods that can slow healing. By Trumbull, CT oral surgeons."
+metaDescription: "What to eat the first week after a tooth extraction — first 48 hours through day 7 — plus foods that can slow healing. From our Trumbull, CT office."
 draft: false
 faqs:
   - question: What is the safest food to eat after a tooth extraction?

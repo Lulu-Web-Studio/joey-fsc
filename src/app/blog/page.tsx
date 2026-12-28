@@ -50,7 +50,7 @@ export default function BlogPage() {
           <BodyText as="p" className="text-body-text">
             Straight answers to the questions patients actually ask us — about
             wisdom teeth, implants, jaw surgery, anaesthesia, and what recovery
-            really looks like. Written by the surgeons who do the procedures.
+            really looks like.
           </BodyText>
         </FadeIn>
 
