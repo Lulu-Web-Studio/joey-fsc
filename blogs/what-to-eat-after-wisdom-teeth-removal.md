@@ -9,7 +9,7 @@ coverImage: /images/services/wisdom/wisdom-teeth1.webp
 coverImageAlt: A patient in a dental chair looking in a mirror beside a clinician in blue scrubs
 metaTitle: "What to Eat After Wisdom Teeth Removal: Day 1–7 Guide"
 metaDescription: "How long after wisdom teeth removal can you eat? See what to try from day 1 to day 7, when solid food may be comfortable, and what to avoid."
-draft: true
+draft: false
 faqs:
   - question: How long after wisdom teeth removal can I eat?
     answer: If you had local anesthetic only, many patients can start with cool, smooth foods about two to three hours after surgery, once bleeding has settled and the gauze is out. Wait for the numbness to wear off before chewing. IV sedation is different. Ask your surgical team when you can start drinking and eating.

@@ -9,7 +9,7 @@ coverImage: /images/services/implant/tooth-implant1.webp
 coverImageAlt: Gloved hands holding a model that shows a dental implant between two natural teeth
 metaTitle: "Dental Implant Cost in Connecticut (2027 Guide)"
 metaDescription: "How much does a dental implant cost in Connecticut? Learn what a quote may leave out, from the crown to bone grafting, and how to compare estimates."
-draft: true
+draft: false
 faqs:
   - question: How much does one dental implant cost in Connecticut?
     answer: A 2024 study commissioned by CareCredit, a health care financing company, lists a Connecticut average of $2,230 for a full-size single tooth implant. That is a past market average, not our fee or a quote. The published table does not clearly say what is included, so ask for an estimate that covers the implant, the abutment, the crown, and any other treatment.

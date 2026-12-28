@@ -9,7 +9,7 @@ coverImage: /images/services/wisdom/wisdom-teeth-2.webp
 coverImageAlt: A man sitting at home holding his jaw in discomfort
 metaTitle: "Wisdom Teeth Removal Cost in Connecticut (2027 Guide)"
 metaDescription: "What does wisdom teeth removal cost in Connecticut? See a published average, what changes your estimate, and what to ask about insurance and sedation."
-draft: true
+draft: false
 faqs:
   - question: How much does it cost to remove all four wisdom teeth in Connecticut?
     answer: One published study commissioned by CareCredit, a health care financing company, put the Connecticut average at $2,673 for basic removal of all four wisdom teeth. That is a market average, not our fee. Impacted teeth, sedation, imaging, and your insurance plan can all change what you pay.
