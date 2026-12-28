@@ -220,6 +220,31 @@ const SERVICE_PAGE_OVERRIDES: Partial<Record<ServiceSlug, ServicePageOverride>> 
         answer:
           'Yes. Patients throughout Fairfield County request extractions at our Trumbull office, often on a referral from their dentist. Visit our areas-we-serve pages for town-specific information, or contact us directly.',
       },
+      {
+        question: 'What is the difference between a simple and a surgical extraction?',
+        answer:
+          'A simple extraction removes a tooth that is visible and can be loosened and lifted out. A surgical extraction may be needed when a tooth is broken near the gum, impacted, or has roots that make it harder to remove, and it can involve opening the gum or removing the tooth in sections. An examination and imaging help determine which approach fits your tooth.',
+      },
+      {
+        question: 'How much does a tooth extraction cost in Connecticut?',
+        answer:
+          'There is no single price. Treatment fees depend on whether the extraction is simple or surgical, how many teeth are removed, and the imaging and anesthesia used. Your out-of-pocket cost also depends on your insurance benefits. We provide a written, itemized statement of fees for the recommended treatment before you begin.',
+      },
+      {
+        question: 'Can I be sedated for a tooth extraction?',
+        answer:
+          'Our office offers local anesthesia, nitrous oxide, oral sedation, and IV sedation. Which options are appropriate depends on the procedure and your health history. Oral and IV sedation require someone to drive you home, and each has its own eating and drinking instructions.',
+      },
+      {
+        question: 'How long does it take to recover from a tooth extraction?',
+        answer:
+          'It varies with the tooth and the procedure. Discomfort and swelling often peak around 48 to 72 hours, and many patients return to a normal diet within one to two weeks. Surgical extractions or several extractions at once may take longer. Contact the office if pain or swelling gets worse instead of better.',
+      },
+      {
+        question: 'Do I need to replace a tooth after it is removed?',
+        answer:
+          'Not in every case. Wisdom teeth are usually not replaced, while other missing teeth may be replaced with an implant, bridge, or denture. If you are considering an implant, raise it before the extraction so your surgeon and dentist can plan the timing together.',
+      },
     ],
   },
   'wisdom-teeth-removal': {
@@ -269,6 +294,21 @@ const SERVICE_PAGE_OVERRIDES: Partial<Record<ServiceSlug, ServicePageOverride>> 
         question: "Is IV sedation available if I'm not a Trumbull local?",
         answer:
           'Yes. IV sedation is offered in-house at our Trumbull office for appropriate patients and procedures, regardless of which Fairfield County town you are traveling from. A responsible adult must drive you home afterward.',
+      },
+      {
+        question: 'What anesthesia options do you offer?',
+        answer:
+          'Options include local anesthesia, nitrous oxide, oral sedation, and IV sedation. Your surgeon reviews your health history, medications, and planned procedure before recommending which may be appropriate for you.',
+      },
+      {
+        question: 'Can I eat before oral surgery?',
+        answer:
+          'It depends on the type of anesthesia. IV and oral sedation require you to stop eating and drinking for a set time beforehand, while the instructions for local anesthesia are different. Follow the pre-operative instructions for your appointment, and call the office before you arrive if you ate or drank outside them.',
+      },
+      {
+        question: 'When can I drive after IV sedation?',
+        answer:
+          'Do not drive or operate machinery for at least 24 hours after IV sedation. A responsible adult needs to drive you home and stay with you for the rest of the day.',
       },
     ],
   },
